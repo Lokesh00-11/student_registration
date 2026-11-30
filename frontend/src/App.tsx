@@ -162,14 +162,14 @@ export function App() {
   return (
     <div className="app-layout">
       {/* Sidebar Navigation (2 Pages: Student Details & Registration) */}
-      <Sidebar 
-        activeTab={activeTab} 
+      <Sidebar
+        activeTab={activeTab}
         setActiveTab={(tab) => {
           if (tab === 'registration') {
             setEditingStudent(null);
           }
           setActiveTab(tab as 'students' | 'registration');
-        }} 
+        }}
       />
 
       {/* Main Content Area */}
@@ -193,8 +193,8 @@ export function App() {
 
           {activeTab === 'registration' ? (
             /* PAGE 2: STUDENT REGISTRATION / EDIT FORM */
-            <StudentRegistrationForm 
-              onSuccess={handleStudentAdded} 
+            <StudentRegistrationForm
+              onSuccess={handleStudentAdded}
               existingCount={students.length}
               editingStudent={editingStudent}
               onCancelEdit={() => {
@@ -224,10 +224,6 @@ export function App() {
         onClose={() => setIsViewModalOpen(false)}
         student={viewingStudent}
         isLoading={isLoadingView}
-        onEdit={(dto) => {
-          setEditingStudent(dto);
-          setActiveTab('registration');
-        }}
       />
     </div>
   );

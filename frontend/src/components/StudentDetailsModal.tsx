@@ -200,18 +200,6 @@ export const StudentDetailsModal: React.FC<StudentDetailsModalProps> = ({
           <button className="secondary-btn" onClick={onClose}>
             Close
           </button>
-          {student && onEdit && (
-            <button
-              className="primary-btn"
-              onClick={() => {
-                onClose();
-                onEdit(student);
-              }}
-            >
-              <Edit3 size={16} />
-              <span>Edit Student Information</span>
-            </button>
-          )}
         </div>
       </div>
     </div>
